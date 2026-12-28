@@ -75,7 +75,7 @@ export function sharedIds(url,ids){
 }
 export function shareUrl(url,results){
  const base=new URL(url);base.search='';base.hash='';
- base.searchParams.set('r',results.map(x=>typeof x==='string'?x:x.id).join(','));
+ base.searchParams.set('r',results.map(x=>typeof x==='string'?x:x.id).join(','));base.searchParams.set('v','2');
  return base.toString();
 }
 
@@ -137,7 +137,7 @@ export function placeShelf(shelf,slot,id,holdings,ids){
 // Shared memorials carry only the six slot IDs, in order. Never import them into holdings.
 export function shelfShareUrl(url,shelf){
  const base=new URL(url);base.search='';base.hash='';
- base.searchParams.set('m',Array.from({length:SHELF_SIZE},(_,i)=>shelf[i]||'').join(','));
+ base.searchParams.set('m',Array.from({length:SHELF_SIZE},(_,i)=>shelf[i]||'').join(','));base.searchParams.set('v','2');
  return base.toString();
 }
 export function sharedShelfIds(url,ids){
