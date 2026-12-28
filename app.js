@@ -198,9 +198,8 @@ function renderCollection(keepScroll=false){
  const filtered=filterCollection(list,selectedFormat,selectedRarity);
  const ordered=sortVideos(filtered,sort);
  const ch=selectedChannel==='all'?null:catalog.channels[Number(selectedChannel)];
- app.innerHTML=pageIntro('コレクション')+
- `<section class="collection-panel">
- <div class="collection-head"><div><h2>${esc(ch?ch.name:'全チャンネル')}</h2><div class="countline">${fmt(n)} / ${fmt(list.length)} 種類獲得</div></div><div class="progress-side"><strong>${pct(n,list.length).toFixed(1)}%</strong>${progressBlock(n,list.length)}</div></div>
+ app.innerHTML=`<section class="collection-panel">
+ <div class="collection-head"><div><h2>${esc(ch?ch.name:'コレクション')}</h2><div class="countline">${fmt(n)} / ${fmt(list.length)} 種類獲得</div></div><div class="progress-side"><strong>${pct(n,list.length).toFixed(1)}%</strong>${progressBlock(n,list.length)}</div></div>
  <div class="channel-strip" aria-label="チャンネル選択">${channelChip(null,-1,true)}${catalog.channels.map((c,i)=>channelChip(c,i)).join('')}</div>
  <div class="controls"><div class="filter-group" aria-label="動画形式">${[['all','すべて'],['通常動画','動画'],['Shorts','Shorts'],['ライブ配信アーカイブ','ライブ配信']].map(([f,l])=>`<button class="filter-button" data-action="format" data-format="${f}" aria-pressed="${markButton(f,selectedFormat)}">${l}</button>`).join('')}</div><div class="collection-selects"><label class="select-control" for="sortSelect"><span class="sort-caption">並べ替え</span><select id="sortSelect"><option value="rarityDesc"${sort==='rarityDesc'?' selected':''}>レアリティ 高い順</option><option value="rarityAsc"${sort==='rarityAsc'?' selected':''}>レアリティ 低い順</option><option value="dateDesc"${sort==='dateDesc'?' selected':''}>公開日 新しい順</option><option value="dateAsc"${sort==='dateAsc'?' selected':''}>公開日 古い順</option></select></label><label class="select-control rarity-filter" for="raritySelect">フィルター<select id="raritySelect" aria-label="レアリティの絞り込み"><option value="all"${selectedRarity==='all'?' selected':''}>すべて</option>${[...RARITIES].reverse().map(r=>`<option value="${r}"${selectedRarity===r?' selected':''}>${r}</option>`).join('')}</select></label></div></div>
  <div class="collection-count"><span>${fmt(filtered.length)} 本中 <span id="collectionVisibleCount">${fmt(Math.min(limit,filtered.length))}</span> 本表示</span><span>獲得済み ${fmt(filtered.filter(v=>owned(v)).length)} 本</span></div>
